@@ -1318,7 +1318,8 @@ jQuery(async function () {
                 let prompt = promptToUse;
                 const lock = window.stImageAutoGenLockLookSentences;
                 const copiesFn = window.ff4VirGetPicCopies;
-                if (typeof lock === 'function' && typeof copiesFn === 'function') {
+                // 1.23.0 (image extension): the look lock only runs when its setting is on (default off).
+                if (imgSettings?.lookLock === true && typeof lock === 'function' && typeof copiesFn === 'function') {
                     try { prompt = lock(prompt, await copiesFn()); } catch (err) { debugLog('look lock skipped:', err?.message); }
                 }
                 const build = window.stImageAutoGenBuildEffectivePrompt;
